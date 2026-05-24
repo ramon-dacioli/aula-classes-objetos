@@ -30,6 +30,9 @@ type
     cbListaDeClientes: TComboBox;
     procedure btnCriarObjetoClick(Sender: TObject);
     procedure btnRemoverObjetoClick(Sender: TObject);
+    procedure RemoverObjetos;
+    procedure FormDestroy(Sender: TObject);
+    procedure Button3Click(Sender: TObject);
   private
     FCliente: TCliente;
 
@@ -51,7 +54,6 @@ uses
 {$R *.dfm}
 
 { TCliente }
-
 procedure TCliente.SetAnoNascimento(const Value: Integer);
 begin
   FAnoNascimento := Value;
@@ -80,6 +82,20 @@ var
   LIndex: Integer;
 begin
   LIndex := cbListaDeClientes.ItemIndex;
+  cbListaDeClientes.Items.Objects[LIndex].Free;
+  cbListaDeClientes.Items.Delete(LIndex);
+
+  if cbListaDeClientes.Items.Count = 0 then
+    cbListaDeClientes.Clear;
+
+end;
+
+procedure TfView.Button3Click(Sender: TObject);
+var
+  LIndex: Integer;
+begin
+  LIndex := cbListaDeClientes.ItemIndex;
+  ShowMessage(TCliente(cbListaDeClientes.Items.Objects[LIndex]).AnoNascimento.ToString);   
 end;
 
 procedure TfView.CriarObjeto;
@@ -87,10 +103,27 @@ begin
   FCliente := TCliente.Create();
 end;
 
+procedure TfView.FormDestroy(Sender: TObject);
+begin
+  Self.RemoverObjetos();
+end;
+
 procedure TfView.GravarDados;
 begin
   FCliente.Nome := edNome.Text;
   FCliente.AnoNascimento := StrToIntDef(edAnoNascimento.Text, 0);
+end;
+
+procedure TfView.RemoverObjetos;
+var
+  I: Integer;
+begin
+  if cbListaDeClientes.Items.Count = 0 then
+    Exit();
+
+  for I := 0 to Pred(cbListaDeClientes.Items.Count) do
+    cbListaDeClientes.Items.Objects[I].Free;
+  
 end;
 
 end.

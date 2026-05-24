@@ -10,7 +10,7 @@ object fView: TfView
   Font.Height = -12
   Font.Name = 'Segoe UI'
   Font.Style = []
-  PixelsPerInch = 96
+  OnDestroy = FormDestroy
   TextHeight = 15
   object Label1: TLabel
     Left = 8
@@ -58,23 +58,23 @@ object fView: TfView
     TabOrder = 3
     OnClick = btnRemoverObjetoClick
   end
-  object Button3: TButton
+  object btnAcessarPropriedades: TButton
     Left = 485
     Top = 73
     Width = 169
     Height = 25
     Caption = 'Acessar Propriedades'
     TabOrder = 4
-    OnClick = btnCriarObjetoClick
+    OnClick = btnAcessarPropriedadesClick
   end
-  object Button4: TButton
+  object btnAcessarMetodo: TButton
     Left = 485
     Top = 104
     Width = 169
     Height = 25
     Caption = 'Acessar Metodo'
     TabOrder = 5
-    OnClick = btnCriarObjetoClick
+    OnClick = btnAcessarMetodoClick
   end
   object cbListaDeClientes: TComboBox
     Left = 8
